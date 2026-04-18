@@ -24,18 +24,51 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewScreenSizes
 import com.Lumfy.streampie.ui.theme.StreamPieTheme
+import com.Lumfy.streampie.ui.theme.settings.SettingsViewModel
+import androidx.activity.viewModels // Add this import
+
+//class MainActivity : ComponentActivity() {
+//    override fun onCreate(savedInstanceState: Bundle?) {
+//        super.onCreate(savedInstanceState)
+//        enableEdgeToEdge()
+//        setContent {
+//            StreamPieTheme {
+//                StreamPieApp()
+//            }
+//        }
+//    }
+//}
 
 class MainActivity : ComponentActivity() {
+    private val settingsViewModel: SettingsViewModel by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             StreamPieTheme {
-                StreamPieApp()
+                AppNavGraph(settingsViewModel) // This calls the function in AppNavGraph.kt
             }
         }
     }
 }
+//// Pass it into the nav graph
+//@Composable
+//fun AppNavGraph(settingsViewModel: SettingsViewModel) {
+//    val navController = rememberNavController()
+//    NavHost(navController, startDestination = "settings") {
+//        composable("settings") {
+//            SettingsScreen(
+//                viewModel = settingsViewModel,
+//                onBack  = { navController.popBackStack() },
+//                onSave  = { navController.navigate("home") }
+//            )
+//        }
+//        composable("home") {
+//            // HomeScreen can also accept the same settingsViewModel
+//        }
+//    }
+//}
 
 @PreviewScreenSizes
 @Composable
